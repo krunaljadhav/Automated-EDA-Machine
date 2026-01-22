@@ -1,0 +1,3 @@
+JobID,Date,Customer,Phone,Area,TVModel,RepairWork,Charge,Expense,Profit,PaymentMode,Note,Status,Pickup,CompletedAt
+2,2025-11-25 20:06,jay jadhav ,8849403911,manjalpur,samsung 42,display has green line issues.,2000.00,1800.00,200.00,cash,he is my friend thats why im not taking any labour charges,completed,2025-11-25,2025-11-25 20:06
+1,2025-11-25 19:21,krunal jadhav ,7574995577,manjalpur,LG 45,display,2500.00,800.00,1700.00,upi,paisa mara ma aaya nathi ,completed,2025-11-25,2025-11-25 19:28

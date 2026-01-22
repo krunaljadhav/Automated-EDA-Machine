@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Automated EDA Machine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="bg-gradient"></div>
+
+<main class="landing">
+
+    <!-- Product Badge -->
+    <div style="margin-bottom:20px;">
+        <span style="
+            background: rgba(56,189,248,0.15);
+            color:#38bdf8;
+            padding:6px 14px;
+            border-radius:999px;
+            font-size:12px;
+            letter-spacing:0.5px;">
+            🚀 AI-Ready Data Tool
+        </span>
+    </div>
+
+    <!-- Logo -->
+    <div class="logo">
+        <div class="logo-icon">📊</div>
+    </div>
+
+    <!-- Title -->
+    <h1 class="title">
+        Automated EDA <span>Machine</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="subtitle">
+        Upload your dataset and get instant comprehensive analysis with
+        visualizations, statistics, and actionable insights —
+        <strong>no coding required</strong>.
+    </p>
+
+    <!-- Upload Card -->
+    <form method="POST" enctype="multipart/form-data" class="upload-card">
+        <label class="drop-zone" id="dropZone">
+
+    <input
+        type="file"
+        name="file"
+        accept=".csv,.xlsx,.xls"
+        required
+        hidden
+        id="fileInput"
+    >
+
+    <div class="upload-icon" id="uploadIcon">⬆</div>
+
+    <div class="upload-text" id="uploadText">
+        <strong>Drop your dataset here</strong><br>
+        <span>or <u>browse files</u></span>
+    </div>
+
+    <div class="file-name" id="fileName"></div>
+
+    <div class="file-types">
+        <span>.csv</span>
+        <span>.xlsx</span>
+        <span>.xls</span>
+    </div>
+
+</label>
+
+
+
+        <button type="submit" class="analyze-btn">
+            🔍 Run Automated Analysis
+        </button>
+    </form>
+
+    <!-- Quick Stats -->
+    <section style="
+        display:flex;
+        gap:30px;
+        margin:40px 0;
+        justify-content:center;
+        flex-wrap:wrap;
+        font-size:14px;
+        color:#cbd5f5;">
+        <div>📊 <strong>100+</strong> plots supported</div>
+        <div>⚡ <strong>Seconds</strong> to analyze</div>
+        <div>🧠 <strong>Smart</strong> feature detection</div>
+        <div>🔐 <strong>Local</strong> & secure</div>
+    </section>
+
+    <!-- How It Works -->
+
+
+    <!-- Feature Cards -->
+<section class="features">
+
+    <div class="feature-card">
+        📁
+        <h3>Upload Dataset</h3>
+        <p>Supports CSV & Excel formats</p>
+    </div>
+
+    <div class="feature-card">
+        ⚙️
+        <h3>Automated Processing</h3>
+        <p>Smart parsing & feature detection</p>
+    </div>
+
+    <div class="feature-card">
+        📊
+        <h3>Rich Visualizations</h3>
+        <p>Histograms, boxplots & heatmaps</p>
+    </div>
+
+    <div class="feature-card">
+        🧠
+        <h3>Data Quality Insights</h3>
+        <p>Missing values & structure analysis</p>
+    </div>
+
+    <div class="feature-card">
+        ⚡
+        <h3>Fast & Lightweight</h3>
+        <p>Runs locally with instant results</p>
+    </div>
+
+    <div class="feature-card">
+        📄
+        <h3>Readable Reports</h3>
+        <p>Clean summaries for decision making</p>
+    </div>
+
+</section>
+
+
+    <!-- Footer Note -->
+    <footer style="
+        margin-top:60px;
+        font-size:13px;
+        color:#94a3b8;
+        text-align:center;">
+        Built for students, analysts & data scientists ·
+        <span style="color:#38bdf8;">Powered by Python & Flask</span>
+    </footer>
+
+</main>
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+</body>
+</html>

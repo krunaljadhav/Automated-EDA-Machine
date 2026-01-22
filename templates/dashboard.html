@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EDA Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+    <div>
+        <div class="brand">
+            📊 Automated EDA
+            <span style="font-size:12px;
+                         background:#38bdf8;
+                         color:#020617;
+                         padding:2px 8px;
+                         border-radius:999px;
+                         margin-left:8px;">
+                AI-Ready
+            </span>
+        </div>
+        <div class="nav-sub">
+            Exploratory Data Analysis Dashboard
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- ================= KPI SECTION ================= -->
+    <section class="kpi-grid">
+        <div class="kpi-card">
+            <h4>📄 Rows</h4>
+            <p>{{ results.shape[0] }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h4>📊 Columns</h4>
+            <p>{{ results.shape[1] }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h4>🧬 Features</h4>
+            <p>{{ results.columns | length }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h4>⚠️ Missing Cells</h4>
+            <p>{{ results.missing.values() | sum }}</p>
+        </div>
+    </section>
+
+    <!-- ================= DATASET SUMMARY ================= -->
+    <section class="panel">
+        <h3>🧠 Dataset Summary</h3>
+        <ul style="line-height:1.9;font-size:14px;color:#cbd5f5;">
+            <li>📄 <strong>Total Rows:</strong> {{ results.shape[0] }}</li>
+            <li>📊 <strong>Total Columns:</strong> {{ results.shape[1] }}</li>
+            <li>⚠️ <strong>Total Missing Values:</strong> {{ results.missing.values() | sum }}</li>
+            <li>📁 <strong>Dataset Type:</strong> Structured Tabular Data</li>
+        </ul>
+    </section>
+
+    <!-- ================= FEATURE OVERVIEW ================= -->
+    <section class="panel">
+        <h3>🧾 Feature Overview</h3>
+
+        <input type="text" id="columnSearch"
+               placeholder="🔍 Search column name..."
+               style="margin-bottom:14px;
+                      padding:10px;
+                      width:260px;
+                      border-radius:10px;
+                      border:none;">
+
+        <table id="featureTable">
+            <tr>
+                <th>Feature</th>
+                <th>Data Type</th>
+                <th>Missing</th>
+            </tr>
+            {% for col in results.columns %}
+            <tr>
+                <td>{{ col }}</td>
+                <td>{{ results.dtypes[col] }}</td>
+                <td>{{ results.missing[col] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <!-- ================= STATISTICS ================= -->
+    <section class="panel">
+        <h3>📈 Statistical Summary</h3>
+        <div class="scroll-box">
+            {{ results.describe | safe }}
+        </div>
+    </section>
+
+    <!-- ================= EDA VISUAL LAYOUT ================= -->
+    <section class="eda-layout">
+
+        <!-- ===== LEFT CONTROL PANEL ===== -->
+        <aside class="side-panel">
+            <h3>🎛️ Graph Controls</h3>
+
+            <label><input type="checkbox" data-filter="histogram"> 📊 Histograms</label>
+            <label><input type="checkbox" data-filter="boxplot"> 📦 Box Plots</label>
+            <label><input type="checkbox" data-filter="countplot"> 🧮 Count Plots</label>
+            <label><input type="checkbox" data-filter="correlation"> 🔗 Correlation Heatmap</label>
+
+            <div style="margin-top:18px;">
+                <button id="selectAll">✅ Select All</button>
+                <button id="clearAll" style="margin-left:8px;">❌ Clear All</button>
+            </div>
+
+            <p style="margin-top:16px;font-size:12px;color:#94a3b8;">
+                Toggle visual insights dynamically without reloading the page.
+            </p>
+        </aside>
+
+        <!-- ===== RIGHT VISUAL PANEL ===== -->
+        <section class="panel visual-panel">
+            <h3>📊 Automated Visual Insights</h3>
+
+            <div id="emptyState"
+                 style="text-align:center;
+                        color:#94a3b8;
+                        margin-top:50px;
+                        font-size:14px;">
+                🚫 No graphs selected.<br>
+                Please choose graph types from the left panel.
+            </div>
+
+            <div class="plot-grid">
+                {% for plot in results.plots %}
+                <div class="plot-box" data-type="{{ plot.type }}" style="display:none">
+                    <img src="/{{ plot.path }}" alt="{{ plot.type }}">
+                    <span class="plot-label">
+                        📌 {{ plot.type | capitalize }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+    </section>
+
+</main>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+<!-- ================= COLUMN SEARCH ================= -->
+<script>
+document.getElementById("columnSearch").addEventListener("keyup", function () {
+    const value = this.value.toLowerCase();
+    document.querySelectorAll("#featureTable tr").forEach((row, i) => {
+        if (i === 0) return;
+        row.style.display = row.textContent.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
